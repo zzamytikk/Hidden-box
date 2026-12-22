@@ -23,8 +23,8 @@ body {
   font-size: inherit;
 }
 
-/* ✦ a, button (.B-L Загрузка...) ✦ *//* #region */
-    /* ✦✦ ! :hover/disabled/.B-L ✦✦ *//* #region */
+/* ✦ a, button ✦ *//* #region */
+    /* ✦✦ ! :hover/disabled ✦✦ *//* #region */
 [zhidb] {
   --B-C: #59f;/* Цвет */
   --B-I-C: var(--B-C);/* Свой цвет иконки <button style="--B-I-C: #fff" */
@@ -52,6 +52,31 @@ body {
   }
 }
 
+    /* ✦✦ click Отображение нажатия кнопки (Подсветим внутринии zhidb, которые закрыты) ✦✦ *//* #region */
+        /* ✦✦✦ ! ✦✦✦ *//* #region */
+/* :active Работает для: a, button */
+:is([zhidb="2"], [zhidb="3"]):not([disabled])::after {z-index: 999;
+  /* content: ''; *//* Для отключения unset */
+  position: absolute;
+  left: 0;
+  top:0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;/* 3px Хорошо для всего, или 50% круг */
+  pointer-events: none;
+  animation: click_PL 1s forwards
+}
+@keyframes click_PL {
+    20% {
+      box-shadow: inset 0 0 5px 5px #ef04;
+    }
+    100% {
+      opacity: 0;
+    }
+}
+        /* ✦✦✦ ! ✦✦✦ *//* #endregion */
+    /* ✦✦ click Отображение нажатия кнопки (Подсветим внутринии zhidb, которые закрыты) ✦✦ *//* #endregion */
+
 [zhidb][disabled] {/* disabled/Загрузка */
   /* cursor: default; */
   pointer-events: none;/* Убераем возможнасть нажать */
@@ -59,7 +84,7 @@ body {
 [zhidb][disabled] > * {
   opacity: .6;
 }
-    /* ✦✦ ! :hover/disabled/.B-L ✦✦ *//* #endregion */
+    /* ✦✦ ! :hover/disabled ✦✦ *//* #endregion */
     
     /* ✦✦ b Текст ✦✦ *//* #region */
 [zhidb] > b {
@@ -69,7 +94,7 @@ body {
   font-weight: 400;
 }
     /* ✦✦ b Текст ✦✦ *//* #endregion */
-/* ✦ a, button (.B-L i Загрузка...) ✦ *//* #endregion */
+/* ✦ a, button ✦ *//* #endregion */
 
 /* ✦ icon (Свои) ✦ *//* #region */
     /* ✦✦ ! ✦✦ *//* #region */
@@ -223,15 +248,28 @@ button[zhidb] {/* button повышаем приоретет */
   
   /* Уберём возможное нажатие на <button>✓ когда закрыто, для внутрених .zHid2, .zHid3 */
   [zhid="1"]:not(.zHid2, .zHid3) :is([zhidb="2"], [zhidb="3"]),/* Уровень 1, и уберём в Уровень2 и Уровень3 */
-  [zhid="1"].zHid2 :is([zhidb="3"]) {/* Уровень2, и уберём в Уровне3 */
+  [zhid="1"].zHid2 [zhidb="3"] {/* Уровень2, и уберём в Уровне3 */
     z-index: 2;
     pointer-events: none;
     opacity: .4;
+  }
+  
+  [zhid="1"] *:not([zhidb], [zhidb]::after) {/* понизим при закрытии. для тени над всеми */
+    z-index: 1!important;
+  }
+  
+  [zhid="0"]:not(.zHid2, .zHid3) .zHid2[zhid="1"]:active [zhidb="2"]::after,
+  .zHid2[zhid="0"] .zHid3[zhid="1"]:active [zhidb="3"]::after {
+    content: '';
   }
 }
 
 /* Авто закрытие всего когда экран меньше или ровно 699px и [zhid]:not([zhid="0"]) */
 @media (max-width: 699px) {/* меньше или ровно 699 */
+  /* Внутри @media:
+      [zhid]:not([zhid="0"]) = сработает автоЗакрытие для [zhid=""] и [zhid="1"]
+      [zhid="0"]             = «Открыто» и автоЗакрытие не сработает
+  */
   [zhid]:not([zhid="0"]) {
     --zHidX: var(--zHidx, 0);/* style="zHidx: 5px" Сработает: когда box закрыт */
     --zHidX2: var(--zHidx2, none);
@@ -268,12 +306,23 @@ button[zhidb] {/* button повышаем приоретет */
   
   /* Уберём возможное нажатие на <button>✓ когда закрыто, для внутрених .zHid2, .zHid3 */
   [zhid]:not([zhid="0"], .zHid2, .zHid3) :is([zhidb="2"], [zhidb="3"]),/* Уровень 1, и уберём в Уровень2 и Уровень3 */
-  .zHid2:not([zhid="0"]) :is([zhidb="3"]) {/* Уровень2, и уберём в Уровне3 */
+  .zHid2:not([zhid="0"]) [zhidb="3"] {/* Уровень2, и уберём в Уровне3 */
     z-index: 2;
     pointer-events: none;
     opacity: .4;
   }
+  
+  [zhid]:not([zhid="0"]) *:not([zhidb]) {/* понизим при закрытии. для тени над всеми */
+    z-index: 1!important;
+  }
+  
+  [zhid="0"]:not(.zHid2, .zHid3) .zHid2:not([zhid="0"]):active [zhidb="2"]::after,
+  .zHid2[zhid="0"] .zHid3:not([zhid="0"]):active [zhidb="3"]::after {
+    content: '';
+  }
 }
+
+
     /* ✦✦ Закрыто ✦✦ *//* #endregion */
 /* ✦ Открыть/Закрыть [zhid] ✦ *//* #endregion */
 
