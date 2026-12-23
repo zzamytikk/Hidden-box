@@ -191,7 +191,6 @@ button[zhidb] {/* button повышаем приоретет */
   bottom: 0;
 }
 [zhid]:not([zhid="0"])::before {/* Доп защита от нажатия. Прозрачный div на всё окно */
-  content: '';
   z-index: 3;
   top: 0;
 }
@@ -254,8 +253,9 @@ button[zhidb] {/* button повышаем приоретет */
     opacity: .4;
   }
   
-  [zhid="1"] *:not([zhidb], [zhidb]::after) {/* понизим при закрытии. для тени над всеми */
-    z-index: 1!important;
+  [zhid="1"] *:not([zhidb], [zhidb] *) {/* понизим при закрытии. для тени над всеми */
+    z-index: unset!important;
+    user-select: none;
   }
   
   [zhid="0"]:not(.zHid2, .zHid3) .zHid2[zhid="1"]:active [zhidb="2"]::after,
@@ -312,8 +312,9 @@ button[zhidb] {/* button повышаем приоретет */
     opacity: .4;
   }
   
-  [zhid]:not([zhid="0"]) *:not([zhidb]) {/* понизим при закрытии. для тени над всеми */
-    z-index: 1!important;
+  [zhid]:not([zhid="0"]) *:not([zhidb], [zhidb] *) {/* понизим при закрытии. для тени над всеми */
+    z-index: unset!important;
+    user-select: none;
   }
   
   [zhid="0"]:not(.zHid2, .zHid3) .zHid2:not([zhid="0"]):active [zhidb="2"]::after,
