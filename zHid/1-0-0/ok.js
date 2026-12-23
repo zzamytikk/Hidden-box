@@ -6,7 +6,7 @@ var zHid = { //Спрятать/Показать hid
   //zHid.$();//★ Спрятать/Показать hid (Запускаем)
   $: () => { //Вешаем click
     $('[zhid]:not([onzpro])').each((i, e, E) => {
-        /* console.debug('class:', (e.className || 'Пусто')
+        /*console.debug('class:', (e.className || 'Пусто')
           , '\n\tИщим /zHid[23]/.test(e.className):', /(^| )zHid[23]( |$)/.test(e.className)
         );*/
         
@@ -20,6 +20,8 @@ var zHid = { //Спрятать/Показать hid
           let A, B = $(e),//div[zhid]
             //                Открыто && Открыто
             x = +(B.attr('zhid') != 1 && B.css('max-height') == 'max-content');//true: Открыто || false: Закрыто
+          
+          //console.debug("+(B.attr('zhid')["+B.attr('zhid')+"] != 1 && B.css('max-height')["+B.css('max-height')+"] == 'max-content') =>", +(B.attr('zhid') != 1 && B.css('max-height') == 'max-content'));
           
           /*console.info('• СТАРТ ---------', (B.attr('zhid') != 1 && B.css('max-height')=='max-content'? 'Закрываем':'Открываем')+', x:', x+', Висит на: .on(' +(i?'button':'div')+')');
           console.debug('[zhid]class:', B[0].className || 'пусто'
