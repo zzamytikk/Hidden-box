@@ -33,7 +33,6 @@ body {
   font: inherit;
   color: var(--B-C);
   background: #0000;
-  border-radius: 50%;/* Для click_hid */
   cursor: pointer;
   text-decoration: unset;
   -webkit-tap-highlight-color: transparent;/* Уберает подсветку или обводку кнопки на телефоне при нажатии */
@@ -55,15 +54,19 @@ body {
 
     /* ✦✦ click Отображение нажатия кнопки (Подсветим внутринии zhidb, которые закрыты) ✦✦ *//* #region */
         /* ✦✦✦ ! ✦✦✦ *//* #region */
+legendd [zhidb] {/* Для butt с текстом */
+  border-radius: 2px;
+}
+
 /* :active Работает для: a, button */
-:is([zhidb="2"], [zhidb="3"]):not([disabled])::after {z-index: 999;
-  /* content: ''; *//* Для отключения unset */
+[zhidb]:not([disabled]) p::after {z-index: 999;
+  /* content: ''; */
   position: absolute;
   left: 0;
   top:0;
   width: 100%;
   height: 100%;
-  border-radius: inherit;/* 3px Хорошо для всего, или 50% круг */
+  border-radius: 50%;/* 3px Хорошо для всего, или 50% круг */
   pointer-events: none;
   animation: click_hid 1s forwards
 }
@@ -74,6 +77,10 @@ body {
     100% {
       opacity: 0;
     }
+}
+
+[zhidb]:not([disabled]):active p::after {/* Просто click */
+  content: '';
 }
         /* ✦✦✦ ! ✦✦✦ *//* #endregion */
     /* ✦✦ click Отображение нажатия кнопки (Подсветим внутринии zhidb, которые закрыты) ✦✦ *//* #endregion */
@@ -259,8 +266,8 @@ button[zhidb] {/* button повышаем приоретет */
     user-select: none;
   }
   
-  [zhid="0"]:not(.zHid2, .zHid3) .zHid2[zhid="1"]:active [zhidb="2"]::after,
-  .zHid2[zhid="0"] .zHid3[zhid="1"]:active [zhidb="3"]::after {
+  [zhid="0"]:not(.zHid2, .zHid3) .zHid2[zhid="1"]:active [zhidb="2"] p::after,
+  .zHid2[zhid="0"] .zHid3[zhid="1"]:active [zhidb="3"] p::after {
     content: '';
   }
 }
@@ -318,8 +325,8 @@ button[zhidb] {/* button повышаем приоретет */
     user-select: none;
   }
   
-  [zhid="0"]:not(.zHid2, .zHid3) .zHid2:not([zhid="0"]):active [zhidb="2"]::after,
-  .zHid2[zhid="0"] .zHid3:not([zhid="0"]):active [zhidb="3"]::after {
+  [zhid="0"]:not(.zHid2, .zHid3) .zHid2:not([zhid="0"]):active [zhidb="2"] p::after,
+  .zHid2[zhid="0"] .zHid3:not([zhid="0"]):active [zhidb="3"] p::after {
     content: '';
   }
 }
