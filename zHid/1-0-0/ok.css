@@ -64,9 +64,9 @@ body {
   height: 100%;
   border-radius: 50%;/* 3px Хорошо для всего, или 50% круг */
   pointer-events: none;
-  animation: click_PL 1s forwards
+  animation: click_hid 1s forwards
 }
-@keyframes click_PL {
+@keyframes click_hid {
     20% {
       box-shadow: inset 0 0 5px 5px #ef04;
     }
