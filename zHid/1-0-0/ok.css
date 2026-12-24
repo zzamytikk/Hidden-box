@@ -33,6 +33,7 @@ body {
   font: inherit;
   color: var(--B-C);
   background: #0000;
+  border-radius: 50%;/* Для click_hid */
   cursor: pointer;
   text-decoration: unset;
   -webkit-tap-highlight-color: transparent;/* Уберает подсветку или обводку кнопки на телефоне при нажатии */
@@ -62,7 +63,7 @@ body {
   top:0;
   width: 100%;
   height: 100%;
-  border-radius: 50%;/* 3px Хорошо для всего, или 50% круг */
+  border-radius: inherit;/* 3px Хорошо для всего, или 50% круг */
   pointer-events: none;
   animation: click_hid 1s forwards
 }
